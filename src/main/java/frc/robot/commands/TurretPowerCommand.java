@@ -17,6 +17,9 @@ public class TurretPowerCommand extends Command {
     private final Turret turret;
     private final LimeLight limelight;
     public double shooterPowerOffset = 0;
+
+    // Set this to the radius of your hub in meters
+    private static final double HUB_RADIUS_METERS = 0.5969; // 23.5 inches
     /**
      * Constructor of the command. Sets the shooter power based off of pos data.
      * @param turret (turret)
@@ -42,13 +45,20 @@ public class TurretPowerCommand extends Command {
         }
 
         // puts it into a pose 3d
-        Pose3d hubPos = new Pose3d(
+        Pose3d tagPos = new Pose3d(
             new Translation3d(raw[0], raw[1], raw[2]),
             new Rotation3d(raw[3],raw[4],raw[5])
         );
 
-        // finds the hypotenuse
-        double targetDistance = Math.hypot(hubPos.getX(), hubPos.getZ());
+        // Offset backwards (-X) into the hub by the hub's radius
+        Transform3d tagToHubCenter = new Transform3d(
+            new Translation3d(-HUB_RADIUS_METERS, 0, 0),
+            new Rotation3d()
+        );
+        Pose3d hubPos = tagPos.transformBy(tagToHubCenter);
+
+        // finds the lateral ground distance using X (forward) and Y (left)
+        double targetDistance = Math.hypot(hubPos.getX(), hubPos.getY());
         System.out.println(targetDistance);
 
         // double yTag = LimelightHelpers.getTY("limelight-front");

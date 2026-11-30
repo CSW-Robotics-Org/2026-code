@@ -26,7 +26,10 @@ public class TurretTracking2 extends Command{
     // 0004
     //004
     //016
-    private static final PIDController turretPID = new PIDController(0.008, 0, 0.000001);
+    private static final PIDController turretPID = new PIDController(0.015, 0, 0.0);
+
+    // Set this to the radius of your hub in meters
+    private static final double HUB_RADIUS_METERS = 0.5;
 
     public double tagError;
 
@@ -48,14 +51,27 @@ public class TurretTracking2 extends Command{
         // if we cant see a tag dont move
         if (!limelight.hasTarget()){
             turret.setRotationMotor(0);
+            return;
         }
 
-        //double tx = LimelightHelpers.getTX("limelight");
+        // Get 3D pose of the tag in Camera Space
+        Pose3d tagPoseCameraSpace = LimelightHelpers.getTargetPose3d_CameraSpace("limelight-front");
 
-        double tagError = LimelightHelpers.getTY("limelight-front");
-        // double targetX = limelight.robotPosTargetSpace[0];
-        // double targetZ = limelight.robotPosTargetSpace[1];
-        double PIDoutput = turretPID.calculate(tagError, 0);
+        // Offset backwards (-X) into the hub by the hub's radius
+        Transform3d tagToHubCenter = new Transform3d(
+            new Translation3d(-HUB_RADIUS_METERS, 0, 0),
+            new Rotation3d()
+        );
+        Pose3d hubCenterCameraSpace = tagPoseCameraSpace.transformBy(tagToHubCenter);
+
+        // Because the Limelight is rotated 90 degrees to the side, the Camera's Z axis (up/down) 
+        // now represents the physical real-world left/right horizontal axis. 
+        // Note: If the turret tracks the wrong direction, change `getZ()` to `-hubCenterCameraSpace.getZ()`.
+        tagError = Math.toDegrees(Math.atan2(hubCenterCameraSpace.getZ(), hubCenterCameraSpace.getX()));
+
+        double PIDoutput = -turretPID.calculate(tagError, 0);
+        
+        PIDoutput = MathUtil.clamp(PIDoutput, -0.35, 0.35);
         
         System.out.println("tag error: " + tagError);
         System.out.println("PIDoutput: " + PIDoutput);
@@ -64,7 +80,7 @@ public class TurretTracking2 extends Command{
     }
 
     public boolean rotationReady(){
-        return Math.abs(tagError) < 1;
+        return Math.abs(tagError) < 2.0;
     }
 
     public void end(boolean interrupted) {
