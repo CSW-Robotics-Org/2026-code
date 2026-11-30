@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /vision-integrate
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 Integrate a vision pipeline into a subsystem, both named in `$ARGUMENTS`.
 
@@ -20,8 +20,8 @@ compiles and then reports poses for the wrong part of the robot.
 
 ## Before writing anything
 
-**Read the schema host** — the `current-wpilib-2027` skill owns the package roots, the framework
-split and the pinned refs for this library build. **Its namespace table is a map, not an inventory.** Vision
+**Read the schema host** — the `current-wpilib-2026` skill owns the package roots, the framework
+split and the pinned refs for this library build. **It is not an inventory.** Vision
 code is dense with pose, transform and geometry names, and they are exactly the names a model
 reconstructs incorrectly. Confirm each one through the `frc-docs-checker` subagent before it goes
 in a file. `FOUND` clears the import or class name it names, and nothing more — not a method, not a

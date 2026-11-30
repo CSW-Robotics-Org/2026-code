@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /tune
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 Tune the closed loop on `$ARGUMENTS`.
 
@@ -46,8 +46,8 @@ redeploy, the team runs that redeploy themselves, every iteration — see `/depl
 
 ## Method
 
-**Read the schema host** — the `current-wpilib-2027` skill owns the package roots, the framework
-split and the pinned refs for this library build. **Its namespace table is a map, not an inventory,
+**Read the schema host** — the `current-wpilib-2026` skill owns the package roots, the framework
+split and the pinned refs for this library build. **It is not an inventory,
 and the host disclaims vendor APIs entirely** — so for a CTRE or REV controller, where the gains are
 configured
 comes from this project's source and that vendor's vendordep, not from the host and not from memory.
@@ -55,7 +55,7 @@ comes from this project's source and that vendor's vendordep, not from the host 
 <!-- FRC-API-MEMBERSHIP-BEGIN -->
 **The test is membership, not familiarity.** A name recalled confidently and a name that actually
 exists are not the same thing, and a fabricated name feels familiar. Any API name not pinned in the
-`current-wpilib-2027` schema host goes through the **`frc-docs-checker`** subagent before it reaches
+`current-wpilib-2026` schema host goes through the **`frc-docs-checker`** subagent before it reaches
 anything this session hands the team.
 
 **A name already in this project's source is an exception only where the compiler resolved that

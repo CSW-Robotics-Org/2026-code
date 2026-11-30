@@ -15,7 +15,7 @@ description: Use when choosing a model or an effort level for robot-code work, w
   retirement dates
 - `https://code.claude.com/docs/en/model-config.md` — effort levels, defaults, aliases
 
-This is a **data artifact**, the sibling of `current-wpilib-2027` and deliberately on its own clock.
+This is a **data artifact**, the sibling of `current-wpilib-2026` and deliberately on its own clock.
 It holds volatile Claude facts — the model data, the role map, the effort levels — together with the
 procedure for keeping them current. **No fact here came from model memory.** If you find one that
 did, that is a defect: report it rather than correcting it from recollection.
@@ -92,7 +92,7 @@ at every refresh.
 
 | Fact class | Owner |
 |---|---|
-| WPILib packages, classes, Gradle tasks, vendordep paths | **`current-wpilib-2027`** — the WPILib schema host, in this baseline |
+| WPILib packages, classes, Gradle tasks, vendordep paths | **`current-wpilib-2026`** — the WPILib schema host, in this baseline |
 | Claude Code product surface: frontmatter keys, hook event names, permission modes, tool tokens | **Anthropic's live product documentation, not a host.** Re-fetch `https://code.claude.com/docs/en/skills.md` for skill and command frontmatter, `https://code.claude.com/docs/en/hooks.md` for hook events, and `https://code.claude.com/docs/en/permissions.md` for permission modes and tool rules before relying on those facts. These are direct vendor sources a team can open; this installed skill does not claim that an unreproduced maintainer-side probe cleared them. A host would give the *feeling* of currency here without the protection: if the product renames a hook event, your config breaks regardless of what any file records |
 | Pricing, monetary figures, plan names, seat tiers, per-plan billing coverage | **Nobody, deliberately — out of scope for this baseline.** This is an owner decision, not an omission. This suite is installed by volunteer teams under many different arrangements, and a price or a plan name written here would be wrong for most of them and stale for the rest. Ask whoever pays for the account |
 | Game vocabulary, field dimensions | **Nothing yet** — the season overlay is the designed owner and does not exist today |

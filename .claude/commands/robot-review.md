@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /robot-review
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 > **Named `/robot-review`, not `/review`, because `/review` is a Claude Code command.** It is listed
 > in the product's command table as an alias of `/code-review`. Whether a project file named
@@ -55,7 +55,7 @@ Not style. **The defects that strand a robot on a field**, in this order:
    `SKIPPED` or `NO-SOURCE`, and a comment, an excluded source set, or a file that does not compile
    never establishes resolution.
 
-   For any import or class not pinned in the `current-wpilib-2027` schema host and not cleared by
+   For any import or class not pinned in the `current-wpilib-2026` schema host and not cleared by
    such a compiler-resolved occurrence, use the `frc-docs-checker` subagent. This review does not
    require the student to finish the reviewed changes or obtain a successful project compile: if the
    checker cannot decide because the source set does not compile, report the name as unresolved with

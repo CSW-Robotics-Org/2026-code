@@ -5,7 +5,7 @@ description: Use before writing code for any robot mechanism — state the obser
 ---
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 <!-- FRC-BEHAVIOR-FIRST-BEGIN -->
 ## Behavior first

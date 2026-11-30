@@ -42,7 +42,17 @@ tools: Read, Grep, Bash
 
 **Last verified: 2026-09-04**
 
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
+
+> ## 2026 PORT NOTICE (Team 5347, 2026-11-30)
+>
+> Everything measured below — the `org.wpilib` packages, the alpha-6 and alpha-7 FOUND tables, the
+> JDK 25 requirement, the `Alert` move — was measured against **WPILib 2027 alphas** and is **not true
+> of this WPILib 2026 project**. For this project, packages start with `edu.wpi.first` and the Java
+> level is 17. The probe **method** (compile an import against this project's own dependency tree)
+> does not depend on the year, but it **has not been run against a 2026 project in this port**. Treat
+> the tables below as history, report `UNVERIFIED` when the probe cannot run, and never answer a
+> 2026 question from a 2027 row.
 
 > ## Re-measured against WPILib 2027 alpha-7 — 2026-09-04
 >
@@ -143,7 +153,7 @@ rules direct; do not turn the attempt into a decision.
 - The working directory is a git repository containing a Gradle robot project.
 - A Gradle wrapper (`./gradlew`) is present and executable.
 - The project has a source set you can add a scratch file to.
-- The `current-wpilib-2027` schema host is installed and readable.
+- The `current-wpilib-2026` schema host is installed and readable.
 
 **A positive control compiling is also required, and is not optional or a formality — but it is not
 a precondition in the sense above.** The four bullets are checked before you touch a source file at
@@ -215,7 +225,7 @@ STOPPED: <name what is missing, in a few words>
 ```
 
 Name what is actually missing (for example `STOPPED: not a Gradle robot project` or
-`STOPPED: current-wpilib-2027 schema host not installed`) rather than repeating a bullet's full
+`STOPPED: current-wpilib-2026 schema host not installed`) rather than repeating a bullet's full
 sentence verbatim — a bullet is written as a sentence, not as a name, and substituting it whole reads
 as broken English. **On a stop, write no further file, and delete nothing** — if the probe
 directory already exists, leave it in place and name its path on a line after the `STOPPED:` line,
@@ -247,7 +257,7 @@ before it is written in.
 |---|---|
 | The repository's `vendordeps/*.json` | Which vendor libraries are installed, and at which versions |
 | **The project's own compilation result** | Whether a name actually resolves — this is the deciding evidence |
-| The `current-wpilib-2027` schema host | The pinned ref, and which facts are owned rather than guessed |
+| The `current-wpilib-2026` schema host | The pinned ref, and which facts are owned rather than guessed |
 
 **You have no direct `WebFetch` tool, and this is deliberate, but it does not enforce network
 isolation.** The installed vendordep tree is ground truth; a published documentation page is not.
@@ -411,7 +421,7 @@ Positive control: <what happened when checking the control, naming its import an
   .class file the run looked for — or "not run", with the reason it was not reached>
 Checked against:
   - vendordeps: <library>@<version>, <library>@<version>, ...
-  - schema host ref: <ref from current-wpilib-2027>
+  - schema host ref: <ref from current-wpilib-2026>
 Probe directory: <every probe directory this run created at step 2, one per line, each left in
   place for the team to delete — or "none created" if step 2 did not get that far>
 ```

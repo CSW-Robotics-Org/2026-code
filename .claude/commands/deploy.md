@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /deploy
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 > ## THIS COMMAND MUST NOT DEPLOY, AND IT IS NOT A GATE
 >
@@ -160,9 +160,10 @@ If and only if the required `/robot-review` reports are current for and collecti
 code about to be deployed, every reported finding is resolved or rejected with evidence recorded in
 the handoff, the verdict is clean (see Standing rules), and every condition step 1 requires is both
 known and still met — re-confirm them now; the validation run takes time, and hands move — print the
-deploy command for the team to run themselves — the Gradle deploy task named in the
-`current-wpilib-2027` schema host for this library build. Confirm the task name against the host; do
-not write it from memory.
+deploy command for the team to run themselves — the Gradle deploy task for this build. The
+`current-wpilib-2026` schema host records the `deploy` task family and says the target-derived names
+are inferred, not measured; confirm the exact task name with `./gradlew tasks --all`, and do not write
+it from memory.
 
 **Print it. Do not run it.**
 

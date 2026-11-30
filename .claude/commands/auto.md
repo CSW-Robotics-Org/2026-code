@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /auto
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 Build or revise the autonomous routine named in `$ARGUMENTS`. If that is empty, ask which
 routine — do not guess.
@@ -17,22 +17,22 @@ routine — do not guess.
 
 **This command writes Java.** Before writing, require a git repository containing a Gradle robot
 build with an executable `./gradlew`, exactly one project applying the Java plugin, and an installed,
-readable `current-wpilib-2027` schema host. If any requirement is missing, stop and say so. Before
+readable `current-wpilib-2026` schema host. If any requirement is missing, stop and say so. Before
 changing a file, run that Java project's `compileJava` task through the wrapper and record its
 result for comparison with the post-edit run. Describe `frc-docs-checker` no more strongly than the record supports:
 disclose that the subagent runs a shipped probe driver and authors no build code of its own — the
 driver creates a probe directory under `TMPDIR` (default `/tmp`), a location it does not check
 against the project path, and compiles a scratch class against this project's real dependency tree,
 using a static init script that ships beside it — and that this path was exercised end to end once,
-on Linux, 2026-09-04, in a project generated from the WPILib extension's own alpha-7 template and
-installed by this scaffold. It has NOT been exercised on Windows, nor in a project that already had
+on Linux, 2026-09-04, in a project generated from the WPILib 2027 alpha-7 extension template and
+installed by this scaffold. It has NOT been exercised on a WPILib 2026 project, on Windows, nor in a project that already had
 a `.claude/settings.json`; the installer cannot tell whether such a file permits the driver call,
 and that file's own rules decide — a deny or ask rule that matches it comes first, the exact allow
 works only when none does, and a call no rule matches falls to the session's permission mode, a
 prompt by default and `UNVERIFIED` when it is refused. `docs/LIMITATIONS.md` gives the line to add.
 
-**Read the schema host first** — the `current-wpilib-2027` skill owns the package roots, the
-framework split and the pinned refs for this library build. **Its namespace table is a map, not an inventory.**
+**Read the schema host first** — the `current-wpilib-2026` skill owns the package roots, the
+framework split and the pinned refs for this library build. **It is not an inventory.**
 
 **The test is membership, not familiarity.** Any name not already in this project's source and not
 pinned in the host goes through the **`frc-docs-checker`** subagent before you write it. "Already

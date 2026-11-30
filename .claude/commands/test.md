@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /test
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 Write or extend tests for `$ARGUMENTS`.
 
@@ -33,8 +33,8 @@ student points to it.
 no robot, or there is one robot and six people who need it. A test that requires hardware is a test
 that runs once.
 
-**Read the schema host** — the `current-wpilib-2027` skill owns the package roots, the framework
-split, the Gradle task families and the pinned refs. **Its namespace table is a map, not an
+**Read the schema host** — the `current-wpilib-2026` skill owns the package roots, the framework
+split, the Gradle task families and the pinned refs. **It is not an
 inventory**, and the host does not pin a test-harness setup: how this project's tests are wired
 comes from this project's own
 build files and existing tests.
@@ -93,8 +93,8 @@ agreed condition: add it to the list and give it its own named test and mapping 
 
 ## Simulation-based tests
 
-WPILib ships simulation classes — see the `current-wpilib-2027` schema host's package map for the
-exact namespace at the ref this project is on — that let a test drive a simulated encoder, step a
+WPILib ships simulation classes — the 2026 schema host does not pin their package, so confirm it
+through the `frc-docs-checker` subagent — that let a test drive a simulated encoder, step a
 simulated mechanism, and move the driver station
 through disabled → autonomous → teleop, **on a laptop, with no robot**. That is squarely inside this
 command's constraint, and it is where a whole class of defect lives: a scheduler that deadlocks on

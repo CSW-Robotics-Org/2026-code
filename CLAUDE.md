@@ -1,54 +1,35 @@
-<!-- Unlabs AI Toolkit for FRC 2027 Season Teams 1.0.0_Alpha-7 · installed 2026-11-30 · baseline source ref not recorded (the baseline source directory was not the top level of a git worktree of its own with a readable HEAD) · Upstream: current-wpilib-2027 -->
+<!-- Unlabs AI Toolkit for FRC 2027 Season Teams 1.0.0_Alpha-7 · installed 2026-11-30 · baseline source ref not recorded (the baseline source directory was not the top level of a git worktree of its own with a readable HEAD) · Upstream: current-wpilib-2026 (ported from the 2027 original by Team 5347, 2026-11-30) -->
 
 # Robot code conventions
 
-## Toolchain — 2027 overrides that displace older training data
+## Toolchain — this project is on WPILib 2026
 
-**Read this section before generating any WPILib code. It contradicts most WPILib material that
-exists, and the older material is what a model has seen most of.**
+**Read this section before generating any WPILib code.** This project builds with GradleRIO
+`2026.2.1` and targets a roboRIO. The Unlabs baseline was written for WPILib 2027; it has been
+adapted here for 2026, and the 2027 rules were removed because they are wrong for this project.
 
-WPILib 2027 uses the Java package root **`org.wpilib`**. It **replaces `edu.wpi.first`, which no
-longer exists.** Both halves matter: naming only the new root leaves the old one in place as a
-default. When an example, tutorial, or forum answer targets a release before 2027, do not carry its
-package root forward.
+**Do not use 2027 material.** WPILib 2027 renamed its Java package root to `org.wpilib` and moved to
+the Systemcore controller. None of that applies here:
 
-**Do not generate these identifiers.** They are removed, not deprecated — removed code does not
-compile at all, where deprecated code compiles with a warning:
+- Java imports in this project start with **`edu.wpi.first`**. Do **not** generate any import
+  beginning `org.wpilib.`
+- This project uses Commands v2 (`edu.wpi.first.wpilibj2.command`), as its own imports show. There is
+  no Commands v3 here, and no coroutine-yield rule.
+- Tutorials, forum posts and AI answers for 2027, or for years before 2025, can carry the wrong
+  package, class or task name. Check a name against this project before using it.
 
-- any import beginning `edu.wpi.first.`
-- `edu.wpi.first.wpilibj.XboxController` / `PS4Controller` / `PS5Controller` / `StadiaController` —
-  2027 replaces all four, and **which class replaces them depends on the Driver Station**. On the
-  2027 FIRST Driver Station the documented replacement is `org.wpilib.driverstation.Gamepad`. On the
-  NI Driver Station the documented Xbox replacement is
-  `org.wpilib.driverstation.NiDsXboxController`; replacements for PS4, PS5 and Stadia were **not
-  established** — do not infer them from parallel class names
-- `edu.wpi.first.wpilibj2.command.*` — 2027 uses `org.wpilib.command2.*`
-- `CommandXboxController` — its 2027 replacement was **not established**; do not infer one from
-  `CommandGamepad` or `CommandNiDsXboxController`
+**2026 changes to know:** `Command.schedule()` is deprecated (use
+`CommandScheduler.getInstance().schedule(...)`). Jaguar and other legacy motor controllers were
+removed. Shuffleboard, SmartDashboard, RobotBuilder and PathWeaver are deprecated for removal in 2027.
+The `current-wpilib-2026` skill lists these with their sources and says what it does *not* establish.
 
-The controller classes changed **twice over**: the package moved *and* the class is a different
-class. Fixing only the import path still leaves an unresolved symbol. **Ask which Driver Station
-this team runs before choosing one; do not pick one for them.**
-
-`edu.wpi.first.math.*` is not a root-only rewrite either — some sub-packages moved as well:
-`edu.wpi.first.math.Matrix` is `org.wpilib.math.linalg.Matrix`, `edu.wpi.first.math.MathUtil` is
-`org.wpilib.math.util.MathUtil`, `edu.wpi.first.math.Nat` is `org.wpilib.math.util.Nat`, and
-`edu.wpi.first.math.system.plant.DCMotor` is `org.wpilib.math.system.DCMotor`. The skill's
-`references/namespaces.md` records every move it measured, with the method and that method's limits.
-
-**Two command frameworks ship side by side** — `org.wpilib.command2` and `org.wpilib.command3`. They
-are different models, and `Command` exists in both as different types. **Ask which one this project
-uses; do not infer it.**
-
-**Nothing in this baseline reads which WPILib version this project is on, and this file is
-installed whether or not a robot project exists yet.** This section was written against a WPILib
-2027 alpha, whose shipped release and development branch disagree today. Establish from the
-project itself what it is actually on; if it is not on that alpha, or you cannot establish what
-it is on, say so rather than generating code against this section.
-When a class location matters and you cannot establish which the team has, **say so and give both**.
-Do not pick one. The authoritative record of every fact in this section, with the ref each was
-verified against, is the `current-wpilib-2027` skill — when this section and that skill disagree,
-**the skill is right and this file is stale.**
+**Nothing in this baseline reads which WPILib version this project is on.** Establish it from
+`build.gradle` and `vendordeps/` before relying on this section. If the project has moved to another
+year, this section is stale: say so rather than generating code against it.
+When a class location matters and you cannot establish it, **say so and give both candidates.** Do
+not pick one. The authoritative record of every fact in this section, with the source of each, is the
+`current-wpilib-2026` skill — when this section and that skill disagree, **the skill is right and
+this file is stale.**
 
 ## Build and run
 
@@ -56,14 +37,14 @@ verified against, is the `current-wpilib-2027` skill — when this section and t
 |---|---|
 | Build | `./gradlew build` |
 | Test | `./gradlew test` |
-| Simulate (Java) | `./gradlew run` — see the note below |
+| Simulate (Java) | `./gradlew simulateJava` — see the note below |
 | Add a vendor library | `./gradlew vendordep --url=<url>` |
 
-**Simulation: use `run`, not `simulateJava`.** Measured against WPILib `2027.0.0-alpha-7`: there is
-no `simulateJava` task. Gradle will abbreviate that name to `simulateExternalJava`, which **exits
-without starting a robot program** — so `./gradlew simulateJava` can report success having
-simulated nothing. The official 2027 documentation still says `simulateJava`; the build does not.
-If your WPILib version restores it, prefer whatever `./gradlew tasks --all` actually lists.
+**Simulation: use `./gradlew simulateJava`.** On a WPILib 2026 project this is the Java simulation
+task; the toolkit's own earlier measurement on WPILib 2026 found that it keeps running until you stop
+it, because a simulation has no natural end. (The 2027 note that said to use `run` instead does not
+apply to this project.) If your build does not list `simulateJava`, prefer whatever
+`./gradlew tasks --all` actually shows.
 
 **Do not run any `deploy` task.** Nothing in this baseline enforces that — see the safety section
 below for what deploying safely actually requires of you.
@@ -189,6 +170,6 @@ verdict can look clean against a pattern that no longer matches what WPILib prin
 ## What to do when you are not sure
 
 Say so. An unverified answer that sounds confident costs a team more than "I don't know" does,
-because it gets built on. This is especially true of API names on an alpha platform: a plausible
+because it gets built on. This is especially true of API names: a plausible
 class name that does not exist fails at compile time if you are lucky, and at a competition if you
 are not.

@@ -10,7 +10,7 @@ disable-model-invocation: true
 # /subsystem
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 Create the subsystem `$NAME`.
 
@@ -27,42 +27,40 @@ Create the subsystem `$NAME`.
 
 **This command writes Java.** Before writing, require a git repository containing a Gradle robot
 build with an executable `./gradlew`, exactly one project applying the Java plugin, and an installed,
-readable `current-wpilib-2027` schema host. If any requirement is missing, stop and say so. Before
+readable `current-wpilib-2026` schema host. If any requirement is missing, stop and say so. Before
 changing a file, run that Java project's `compileJava` task through the wrapper and record its
 result for comparison with the post-edit run. Describe `frc-docs-checker` no more strongly than the record supports:
 disclose that the subagent runs a shipped probe driver and authors no build code of its own — the
 driver creates a probe directory under `TMPDIR` (default `/tmp`), a location it does not check
 against the project path, and compiles a scratch class against this project's real dependency tree,
 using a static init script that ships beside it — and that this path was exercised end to end once,
-on Linux, 2026-09-04, in a project generated from the WPILib extension's own alpha-7 template and
-installed by this scaffold. It has NOT been exercised on Windows, nor in a project that already had
+on Linux, 2026-09-04, in a project generated from the WPILib 2027 alpha-7 extension template and
+installed by this scaffold. It has NOT been exercised on a WPILib 2026 project, on Windows, nor in a project that already had
 a `.claude/settings.json`; the installer cannot tell whether such a file permits the driver call,
 and that file's own rules decide — a deny or ask rule that matches it comes first, the exact allow
 works only when none does, and a call no rule matches falls to the session's permission mode, a
 prompt by default and `UNVERIFIED` when it is refused. `docs/LIMITATIONS.md` gives the line to add.
 
-**Read the schema host first.** The `current-wpilib-2027` skill owns the package roots, the framework
-split, the Gradle task families and the pinned refs for this library build. **Its namespace table
-is a map, not an inventory** — it says so itself — and the host disclaims VENDOR APIs (CTRE, REV,
+**Read the schema host first.** The `current-wpilib-2026` skill owns the package roots, the framework
+split, the Gradle task families and the pinned refs for this library build. **The host
+is not an inventory** — it says so itself — and it disclaims VENDOR APIs (CTRE, REV,
 PhotonVision) entirely. Those vendors' motor-controller classes therefore come from the vendordep
 actually present in this project, not from the host.
 
-**WPILib's own motor-controller classes are a different matter and ARE in the host**, under
-`org.wpilib.hardware.motor` in its namespace table — the PWM controllers among them. A mechanism
-wired to a PWM controller needs no vendordep at all, which is the common kit-of-parts case; do not
-send a team looking for a vendor library for a device WPILib already covers. Check the host's table
-before concluding a controller class is not there.
+**WPILib's own motor-controller classes are a different matter.** A mechanism wired to a PWM
+controller needs no vendordep at all, which is the common kit-of-parts case; do not send a team
+looking for a vendor library for a device WPILib already covers. The 2026 host does not pin the
+package of those classes, so confirm it through the `frc-docs-checker` subagent before concluding a
+controller class is or is not there. Note that Jaguar and some other legacy controllers were removed
+in 2026.
 
 **Establish which command framework this project is on before you write a loop.** The schema host
-establishes that 2027 ships Commands v2 and Commands v3 side by side and gives their package roots;
-take the project's framework from its own imports. If the project does not establish it, ask the
-team and stop until they answer. Do not take the declaration kind from the host's commands
-reference: the pinned WPILib `Command.java` sources establish that Commands v2 declares an abstract
-class and Commands v3 declares an interface. On Commands v3 a command body that loops must yield
-the coroutine backing it on every pass of that loop: that pinned v3 source warns that a loop which
-does not "will prevent anything else in your robot code from running". That omission is valid Java,
-so a successful `compileJava` run does not establish that the loop yields. Write no v3 loop without
-that yield, and say in your report which framework you established and what established it.
+records that this project (WPILib 2026) uses Commands v2, `edu.wpi.first.wpilibj2.command`, and
+that comes from the project's own imports. Take the framework from those imports. If the project
+does not establish it, ask the team and stop until they answer. Commands v3 and its coroutine-yield
+rule are 2027 material and do not apply to this project. Say in your report which framework you
+established and what established it. Note that `Command.schedule()` is deprecated in 2026; use
+`CommandScheduler.getInstance().schedule(...)`.
 
 **The test is membership, not familiarity.** Any name — WPILib or vendor (CTRE, REV, PhotonVision) —
 that is not already in this project's source, and for a WPILib name is not pinned in the schema

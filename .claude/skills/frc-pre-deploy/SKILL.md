@@ -11,6 +11,26 @@ disallowed-tools: Bash(*gradle*deploy*)
 
 **Last verified: 2026-09-04**
 
+> ## 2026 PORT NOTICE — read before you trust this verdict (Team 5347, 2026-11-30)
+>
+> This skill and its script were measured on **WPILib 2027 alpha**, and the script was **not changed**
+> for 2026 and **has not been run against this project**. What that means:
+>
+> - **Stage 3 (simulation) drives the Gradle task `run`**, which comes from Gradle's `application`
+>   plugin. This project's `build.gradle` applies only the `java` and GradleRIO plugins, and a 2026
+>   project simulates with `simulateJava`. By the script's own comments, a project without the
+>   `application` plugin fails that stage with `required Gradle application plugin is absent`. So
+>   expect the simulation stage **not to pass**, and **do not read a missing or failed simulation
+>   stage as a pass.** A PASS verdict from this script on this project would be a surprise: say so
+>   and check why.
+> - Other stages (compile, tests, warnings, git cleanliness) were not exercised on 2026 either.
+> - The numbers and measurements below (timings, banners, JDK, Gradle versions) are 2027 alpha
+>   measurements, not 2026.
+>
+> Until the simulation stage is adapted to `simulateJava` and tested on a machine with WPILib 2026
+> installed, treat `/frc-pre-deploy` as an incomplete checklist and run `./gradlew build`,
+> `./gradlew test` and `./gradlew simulateJava` by hand before any deploy.
+
 > **Confirmed against alpha-7 — 2026-09-04.** A GradleRIO `2027.0.0-alpha-7` project (Gradle 9.4.1,
 > JDK 25.0.4, Linux aarch64) lists **`run`** and no task named `simulateJava`, which is why stage 3
 > drives `run`. **The startup banner WAS re-measured at alpha-7 and is unchanged:** the run printed
@@ -21,7 +41,7 @@ disallowed-tools: Bash(*gradle*deploy*)
 > only the Java ones fails in `RuntimeLoader` with `no wpiutiljni in java.library.path`. That is a
 > misconfigured build, not an unavailable platform.
 
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 > ## Status: measured and fixed — but its designed consumer is withdrawn
 >

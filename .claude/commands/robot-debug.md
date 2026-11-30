@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /robot-debug
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 > **Named `/robot-debug`, not `/debug`, because `/debug` is a Claude Code bundled skill.** A file
 > named `debug.md` would collide with the product. This is not a stylistic choice and it must not be
@@ -92,7 +92,7 @@ to match the result.
 <!-- FRC-API-MEMBERSHIP-BEGIN -->
 **The test is membership, not familiarity.** A name recalled confidently and a name that actually
 exists are not the same thing, and a fabricated name feels familiar. Any API name not pinned in the
-`current-wpilib-2027` schema host goes through the **`frc-docs-checker`** subagent before it reaches
+`current-wpilib-2026` schema host goes through the **`frc-docs-checker`** subagent before it reaches
 anything this session hands the team.
 
 **A name already in this project's source is an exception only where the compiler resolved that

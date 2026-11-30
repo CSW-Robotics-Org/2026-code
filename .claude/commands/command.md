@@ -10,7 +10,7 @@ disable-model-invocation: true
 # /command
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 Create the command `$NAME` acting on the subsystem `$SUBSYSTEM`.
 
@@ -27,34 +27,31 @@ Create the command `$NAME` acting on the subsystem `$SUBSYSTEM`.
 
 **This command writes Java.** Before writing, require a git repository containing a Gradle robot
 build with an executable `./gradlew`, exactly one project applying the Java plugin, and an installed,
-readable `current-wpilib-2027` schema host. If any requirement is missing, stop and say so. Before
+readable `current-wpilib-2026` schema host. If any requirement is missing, stop and say so. Before
 changing a file, run that Java project's `compileJava` task through the wrapper and record its
 result for comparison with the post-edit run. Describe `frc-docs-checker` no more strongly than the record supports:
 disclose that the subagent runs a shipped probe driver and authors no build code of its own — the
 driver creates a probe directory under `TMPDIR` (default `/tmp`), a location it does not check
 against the project path, and compiles a scratch class against this project's real dependency tree,
 using a static init script that ships beside it — and that this path was exercised end to end once,
-on Linux, 2026-09-04, in a project generated from the WPILib extension's own alpha-7 template and
-installed by this scaffold. It has NOT been exercised on Windows, nor in a project that already had
+on Linux, 2026-09-04, in a project generated from the WPILib 2027 alpha-7 extension template and
+installed by this scaffold. It has NOT been exercised on a WPILib 2026 project, on Windows, nor in a project that already had
 a `.claude/settings.json`; the installer cannot tell whether such a file permits the driver call,
 and that file's own rules decide — a deny or ask rule that matches it comes first, the exact allow
 works only when none does, and a call no rule matches falls to the session's permission mode, a
 prompt by default and `UNVERIFIED` when it is refused. `docs/LIMITATIONS.md` gives the line to add.
 
-**Read the schema host first** — the `current-wpilib-2027` skill owns the package roots, the
+**Read the schema host first** — the `current-wpilib-2026` skill owns the package roots, the
 framework split and the pinned refs for this library build. The command framework is one of the
-areas that moved between seasons. **The host's namespace table is a map, not an inventory.**
+areas that moved between seasons. **The host is not an inventory.**
 
 **Establish which command framework this project is on before you write a loop.** The schema host
-establishes that 2027 ships Commands v2 and Commands v3 side by side and gives their package roots;
-take the project's framework from its own imports. If the project does not establish it, ask the
-team and stop until they answer. Do not take the declaration kind from the host's commands
-reference: the pinned WPILib `Command.java` sources establish that Commands v2 declares an abstract
-class and Commands v3 declares an interface. On Commands v3 a command body that loops must yield
-the coroutine backing it on every pass of that loop: that pinned v3 source warns that a loop which
-does not "will prevent anything else in your robot code from running". That omission is valid Java,
-so a successful `compileJava` run does not establish that the loop yields. Write no v3 loop without
-that yield, and say in your report which framework you established and what established it.
+records that this project (WPILib 2026) uses Commands v2, `edu.wpi.first.wpilibj2.command`, and
+that comes from the project's own imports. Take the framework from those imports. If the project
+does not establish it, ask the team and stop until they answer. Commands v3 and its coroutine-yield
+rule are 2027 material and do not apply to this project. Say in your report which framework you
+established and what established it. Note that `Command.schedule()` is deprecated in 2026; use
+`CommandScheduler.getInstance().schedule(...)`.
 
 **The test is membership, not familiarity.** Any name not already in this project's source and not
 pinned in the host goes through the **`frc-docs-checker`** subagent before you write it. "Already
@@ -86,16 +83,16 @@ name — a name you can picture is not a behaviour the team chose.
 
 1. **Requirements declared.** The command must require `$SUBSYSTEM`. This is the whole point of the
    framework: it is what stops two commands driving one mechanism in opposite directions.
-2. **Use the lifecycle of the command framework established above.** Do not impose Commands v2's
-   four-phase model on Commands v3. Account in the code and report for the command's path from
+2. **Use the lifecycle of the command framework established above.** Account in the code and report for the command's path from
    scheduling through natural completion or interruption. **The interruption path is the one that
    gets skipped and the one that breaks robots.** A command that leaves a motor running when
    interrupted will keep running it. So the interruption path is not satisfied by describing what
    the code happens to do: write the state the team established as safe for this mechanism, and if
    they have not established one, stop before writing the file and say the safe interruption state
    is unestablished. Leaving the mechanism as it is counts as an answer only when the team has said
-   that is safe for this mechanism. An interruption path you do not write does nothing: at the
-   pinned ref, in Commands v2 and in Commands v3 alike, the default body for it is empty.
+   that is safe for this mechanism. An interruption path you do not write does nothing: in Commands v2
+   the default body for it is empty. This is the WPILib behavior this toolkit documented for the 2027 alphas; confirm it
+   against the Command class in this project's WPILib 2026 before relying on it.
 3. **A finish condition that can actually become true, including when a sensor fails.** If physical
    motion ends on a sensor, require an independent ending or cancellation path that still works when
    that sensor is absent, stale, or impossible, and trace that path into the physical state the team

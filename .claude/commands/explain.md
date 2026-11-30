@@ -8,7 +8,7 @@ disable-model-invocation: true
 # /explain
 
 **Last verified: 2026-09-03**
-**Upstream: current-wpilib-2027**
+**Upstream: current-wpilib-2026**
 
 What to explain: $ARGUMENTS — if that is empty, ask which file, class or method the student
 wants explained, and do not guess. Explaining the wrong thing convincingly wastes the session.
@@ -39,7 +39,7 @@ without you.** That is the test of whether this worked.
 - **Read the actual code in this project before explaining it.** Do not explain the general pattern
   and let the student assume it matches. If this project's version differs from the common idiom,
   the difference is the interesting part.
-- **Do not assert a WPILib behaviour from memory.** The `current-wpilib-2027` skill is the schema
+- **Do not assert a WPILib behaviour from memory.** The `current-wpilib-2026` skill is the schema
   host, and the names have moved between library builds. The test is **membership, not familiarity**:
   any API name not pinned in the host goes through `frc-docs-checker` unless an existing occurrence
   in this project's source has already been resolved by the compiler. A source occurrence clears
