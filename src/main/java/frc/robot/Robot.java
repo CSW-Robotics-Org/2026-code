@@ -43,14 +43,19 @@ public class Robot extends TimedRobot {
         .withTimestampReplay()
         .withJoystickReplay();
 
+    /* records battery voltage, commands, and match info to a .wpilog file */
+    private final MatchLogger m_matchLogger;
+
     public Robot() {
         m_robotContainer = new RobotContainer();
+        m_matchLogger = new MatchLogger(m_robotContainer.m_turret, m_robotContainer.m_intake);
     }
 
     @Override
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
-        CommandScheduler.getInstance().run(); 
+        CommandScheduler.getInstance().run();
+        m_matchLogger.periodic();
     }
     
     @Override
