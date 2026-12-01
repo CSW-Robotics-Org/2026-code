@@ -15,6 +15,7 @@ import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.util.sendable.Sendable;
 import edu.wpi.first.util.sendable.SendableBuilder;
+import edu.wpi.first.wpilibj.DataLogManager;
 import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.DriverStation.Alliance;
 import edu.wpi.first.wpilibj.RobotController;
@@ -43,19 +44,19 @@ public class Robot extends TimedRobot {
         .withTimestampReplay()
         .withJoystickReplay();
 
-    /* records battery voltage, commands, and match info to a .wpilog file */
-    private final MatchLogger m_matchLogger;
-
     public Robot() {
+        // Start a .wpilog file (battery voltage via NetworkTables, console output),
+        // and also record driver station mode and joystick buttons/axes.
+        DataLogManager.start();
+        DriverStation.startDataLog(DataLogManager.getLog());
+
         m_robotContainer = new RobotContainer();
-        m_matchLogger = new MatchLogger(m_robotContainer.m_turret, m_robotContainer.m_intake);
     }
 
     @Override
     public void robotPeriodic() {
         m_timeAndJoystickReplay.update();
         CommandScheduler.getInstance().run();
-        m_matchLogger.periodic();
     }
     
     @Override
