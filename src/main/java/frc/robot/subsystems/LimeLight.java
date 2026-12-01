@@ -64,6 +64,19 @@ public class LimeLight extends SubsystemBase {
     }
 
     /**
+     * Gets the AprilTag ID of the target the Limelight is currently tracking.
+     *
+     * @return the tag ID, or -1 if there is no valid ID
+     */
+    public int getTargetId() {
+        double id = LimelightHelpers.getFiducialID(limelightName);
+        if (Double.isNaN(id) || id < 0 || id > 1000) {
+            return -1;
+        }
+        return (int) Math.round(id);
+    }
+
+    /**
      * Gets the robot's estimated field pose from the Limelight.
      * This is typically used for vision-based pose estimation.
      *
@@ -120,6 +133,7 @@ public class LimeLight extends SubsystemBase {
     @Override
     public void periodic() {
         SmartDashboard.putBoolean("LL Target", hasTarget());
+        SmartDashboard.putNumber("LL Tag ID", getTargetId());
     }
 
     /**

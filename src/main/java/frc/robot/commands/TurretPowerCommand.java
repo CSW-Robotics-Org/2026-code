@@ -2,12 +2,9 @@ package frc.robot.commands;
 import frc.robot.subsystems.Turret;
 import frc.robot.subsystems.LimeLight;
 import edu.wpi.first.math.MathUtil;
-import edu.wpi.first.math.geometry.Pose3d;
-import edu.wpi.first.math.geometry.Rotation3d;
-import edu.wpi.first.math.geometry.Transform3d;
-import edu.wpi.first.math.geometry.Translation3d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
-import frc.robot.LimelightHelpers;
+import frc.robot.HubTargeting;
 import frc.robot.Robot;
 import frc.robot.RobotContainer;
 import frc.robot.subsystems.CommandSwerveDrivetrain;
@@ -18,8 +15,20 @@ public class TurretPowerCommand extends Command {
     private final LimeLight limelight;
     public double shooterPowerOffset = 0;
 
-    // Set this to the radius of your hub in meters
-    private static final double HUB_RADIUS_METERS = 0.5969; // 23.5 inches
+    /**
+     * Added to the distance to the HUB center before it goes into the shooter power curve below.
+     *
+     * <p>The curve was fitted by hand when the distance was measured to a point 0.5969 m sideways of
+     * the AprilTag, plus a fudge of 0.7 m. The distance is now measured to the real HUB center, which
+     * is 0.6035 m BEHIND the tag, so most of that fudge is now counted by the geometry. 0.17 m keeps
+     * the curve's inputs within about 4 cm of what they were for head-on shots from 1.5 m to 5 m
+     * (the commanded power changes by at most 0.25% of full power, about 14 RPM).
+     *
+     * <p>This keeps the existing tuning, it is not a new measurement. Re-fit the curve against the
+     * distance now shown on the dashboard as "Hub distance (m)" when there is time to shoot.
+     */
+    private static final double SHOOTER_DISTANCE_CALIBRATION_METERS = 0.17;
+
     /**
      * Constructor of the command. Sets the shooter power based off of pos data.
      * @param turret (turret)
@@ -44,21 +53,19 @@ public class TurretPowerCommand extends Command {
         return;
         }
 
-        // puts it into a pose 3d
-        Pose3d tagPos = new Pose3d(
-            new Translation3d(raw[0], raw[1], raw[2]),
-            new Rotation3d(raw[3],raw[4],raw[5])
-        );
+        // Move the measured tag to the center of the HUB (back into the HUB, and sideways for the
+        // 8 offset tags), in the same robot-space frame as the measurement.
+        double[] hubPos = HubTargeting.hubCenterFromTagPose(raw, limelight.getTargetId());
 
-        // Offset backwards (-X) into the hub by the hub's radius
-        Transform3d tagToHubCenter = new Transform3d(
-            new Translation3d(-HUB_RADIUS_METERS, 0, 0),
-            new Rotation3d()
-        );
-        Pose3d hubPos = tagPos.transformBy(tagToHubCenter);
+        // Not one of the 16 HUB tags, or an unusable reading: no HUB center, so do not spin up.
+        if (hubPos == null) {
+            turret.setShooterMotor(0);
+            return;
+        }
 
-        // finds the lateral ground distance using X (forward) and Y (left)
-        double targetDistance = Math.hypot(hubPos.getX(), hubPos.getY());
+        // finds the lateral ground distance to the HUB center using X (forward) and Y (sideways)
+        double targetDistance = Math.hypot(hubPos[0], hubPos[1]);
+        SmartDashboard.putNumber("Hub distance (m)", targetDistance);
         System.out.println(targetDistance);
 
         // double yTag = LimelightHelpers.getTY("limelight-front");
@@ -68,7 +75,7 @@ public class TurretPowerCommand extends Command {
         
         // Quadratic formula for shooter power
         //double shooterPow =0.46 + 0.006 * (targetDistance) + 0.009 * Math.pow(targetDistance, 2);
-        double xError = 0.7;
+        double xError = SHOOTER_DISTANCE_CALIBRATION_METERS;
         double shooterPow = (-0.00198003*Math.pow(targetDistance+xError, 2)) + (0.0706291*(targetDistance+xError)) + 0.35214;
         
         // clamps the shooter power
